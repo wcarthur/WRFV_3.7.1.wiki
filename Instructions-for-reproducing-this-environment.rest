@@ -8,7 +8,7 @@ From /short/$PROJECT/$USER::
     git clone /projects/WRF/WRFV_3.7.1
     cd WRFV_3.7.1/
 
-Change the remote url to point to my github repo::
+Change the remote url to point to my github repo (change <gituser> to your username)::
 
     git remote set-url origin git@github.com:<gituser>/WRFV_3.7.1
 
