@@ -1,0 +1,51 @@
+Welcome to the WRFV_3.7.1 wiki!
+
+
+NCI have done the hard work to get WRF compiling easily on raijin, and make the code available as a git repo at /projects/WRF/WRFV_3.7.1. Below are the commands that I used to clone this repo, then change the remote to my personal collection of repos on github.com (essentially forking it). I can keep track of upstream changes to the repo (i.e. any changes NCI make to their repo), and namelist files used for experiments are stored in an 'orphan' branch, that only contains the namelist files (so it's easier to see what's going on with those).
+
+From /short/$PROJECT/$USER::
+
+    git clone /projects/WRF/WRFV_3.7.1
+    cd WRFV_3.7.1/
+
+Change the remote url to point to my github repo::
+
+    git remote set-url origin git@github.com:<gituser>/WRFV_3.7.1
+
+Check it's pointing at the right location::
+
+    git remote -v
+
+Push to the new remote location::
+
+    git push origin master
+
+This adds the upstream repo as a remote. See https://help.github.com/articles/syncing-a-fork/ on how to keep it up to date with the upstream repo::
+
+    git remote add upstream /projects/WRF/WRFV_3.7.1
+
+Now go to your home directory to create a branch for the namelist files::
+
+    cd $HOME
+    git clone git@github.com:<gituser>/WRFV_3.7.1.git namelists
+    cd namelists/
+
+Create a new branch to track changes to namelists::
+
+    git branch namelists
+
+This will automagically switch the branch to 'namelists' when you change into this directory::
+
+    git symbolic-ref HEAD refs/heads/namelists
+
+Clean out the directory - everything will go!:
+
+    rm .git/index
+    git clean -fdx
+
+Put in a new namelist file, add it and commit::
+
+    cp /short/$PROJECT/$USER/WRFV_3.7.1/WRFV3/test/em_real/namelist.input ./
+    git add namelist.input
+    git commit -m "First commit to namelists"
+    git push origin namelists
